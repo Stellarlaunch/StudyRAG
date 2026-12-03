@@ -1,7 +1,10 @@
+import glob
+import os
+
 from pypdf import PdfReader
 
-CHUNK_SIZE = 400   
-OVERLAP = 75        
+CHUNK_SIZE = 400
+OVERLAP = 75
 
 
 def load_pages(path):
@@ -26,8 +29,19 @@ def build_chunks(path):
     return all_chunks
 
 
+def build_all_chunks(folder="data/corpus"):
+    all_chunks = []
+    for path in sorted(glob.glob(os.path.join(folder, "*.pdf"))):
+        for c in build_chunks(path):
+            if not c["text"].strip():
+                continue  # skip empty chunks from blank or scanned pages
+            c["source"] = os.path.basename(path)  # clean filename for citations
+            all_chunks.append(c)
+    return all_chunks
+
+
 if __name__ == "__main__":
-    chunks = build_chunks("data/rag_paper.pdf")
+    chunks = build_all_chunks()
     print("Total chunks:", len(chunks))
-    print("--- Chunk 5 (page", chunks[5]["page"], ") ---")
+    print("--- Chunk 5 (", chunks[5]["source"], "page", chunks[5]["page"], ") ---")
     print(chunks[5]["text"])

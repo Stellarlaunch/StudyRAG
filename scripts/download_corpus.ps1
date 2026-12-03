@@ -16,4 +16,4 @@ foreach ($f in "05-notes-normalforms","09-notes-trees","16-notes-concurrencycont
     curl.exe -L -o "data\corpus\dbms_$f.pdf" "$dbms/$f.pdf"
 }
 
-curl.exe -L -o "data\corpus\net_cnp3.pdf" "https://www.saylor.org/site/wp-content/uploads/2012/02/Computer-Networking-Principles-Bonaventure-1-30-31-OTC1.pdf"
+curl.exe -L -o "data\corpus\net_beej.pdf" "https://www.beej.us/guide/bgnet0/pdf/bgnet0_a4_c_1.pdf"
